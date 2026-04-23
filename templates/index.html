@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Trimmer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 AI Video Trimmer</h1>
+            <p>Automatically detect and extract important moments from your videos</p>
+        </header>
+
+        <div class="upload-section">
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="videoFile">Upload Video</label>
+                    <input type="file" id="videoFile" name="video" accept="video/*" required>
+                    <small>Supported formats: MP4, AVI, MOV, MKV (Max 500MB)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="prompt">What are you looking for?</label>
+                    <input type="text" id="prompt" name="prompt" 
+                           placeholder="e.g., 'a person speaking to camera', 'action scenes', 'product being shown'" 
+                           required>
+                    <small>Describe what moments you want to extract</small>
+                </div>
+
+                <div class="advanced-settings">
+                    <h3 onclick="toggleAdvanced()">⚙️ Advanced Settings <span id="toggleIcon">▼</span></h3>
+                    <div id="advancedOptions" style="display: none;">
+                        <div class="form-group">
+                            <label for="interval">Frame Sampling Interval (seconds)</label>
+                            <input type="number" id="interval" name="interval" 
+                                   value="0.5" min="0.1" max="5" step="0.1">
+                            <small>Lower = more precise but slower (recommended: 0.5)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="threshold">Similarity Threshold</label>
+                            <input type="number" id="threshold" name="threshold" 
+                                   value="0.25" min="0.1" max="0.9" step="0.05">
+                            <small>Higher = more strict matching (recommended: 0.25)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="minDuration">Minimum Segment Duration (seconds)</label>
+                            <input type="number" id="minDuration" name="min_duration" 
+                                   value="2.0" min="0.5" max="30" step="0.5">
+                            <small>Minimum length of extracted clips</small>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Process Video</button>
+            </form>
+        </div>
+
+        <div id="statusSection" style="display: none;">
+            <h2>Processing Status</h2>
+            <div class="status-card">
+                <div class="status-info">
+                    <strong>Status:</strong> <span id="status">-</span>
+                </div>
+                <div class="status-info">
+                    <strong>Prompt:</strong> <span id="statusPrompt">-</span>
+                </div>
+                <div class="status-info">
+                    <strong>File:</strong> <span id="statusFile">-</span>
+                </div>
+                <div id="progressBar" class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div id="segmentsInfo" style="display: none;">
+                    <strong>Found Segments:</strong>
+                    <ul id="segmentsList"></ul>
+                </div>
+                <div id="downloadSection" style="display: none;">
+                    <button id="downloadBtn" class="btn-success">Download Trimmed Video</button>
+                </div>
+                <div id="errorSection" style="display: none;" class="error">
+                    <strong>Error:</strong> <span id="errorMsg"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples">
+            <h3>💡 Example Prompts</h3>
+            <div class="example-tags">
+                <span class="tag" onclick="setPrompt('a person speaking to camera')">Person speaking to camera</span>
+                <span class="tag" onclick="setPrompt('action scene with movement')">Action scenes</span>
+                <span class="tag" onclick="setPrompt('product being shown')">Product showcase</span>
+                <span class="tag" onclick="setPrompt('outdoor scenery')">Outdoor scenery</span>
+                <span class="tag" onclick="setPrompt('text on screen')">Text on screen</span>
+                <span class="tag" onclick="setPrompt('people laughing or smiling')">People laughing</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
